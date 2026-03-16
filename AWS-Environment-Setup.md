@@ -1,5 +1,5 @@
 Lets assume these:
-- Your public website/base url for this tutorial is example.com. Your users when they enter example.com on the browser, they will see something like in frappecloud.com.
+- Your public website/base url for this tutorial is example.com
 - Press UI will be accessible to users at example.com/dashboard after they signup in your [example.com](http://example.com/).
 
 1. Create an ec2 instances with
