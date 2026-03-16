@@ -1,15 +1,19 @@
-1. create a ec2 instances with
+Lets assume these:
+- Your public website/base url for this tutorial is example.com. Your users when they enter example.com on the browser, they will see something like in frappecloud.com.
+- Press UI will be accessible to users at example.com/dashboard after they signup in your [example.com](http://example.com/).
+
+1. Create an ec2 instances with
     - Ubuntu 22.04 LTS (64-bit (x86))
     - t3a.medium ( 4gb cpu )
     - 30 gb disk-space gp3, 3000 ips
     - create a key-pair with  name `key_pair_for_press`
     - allow all traffic from http and https
 
-2. name it press
-3. setting up elastic ip address
-4. setup dns with
-    - example.com
-    - \*.example.com
+2. Name it press 
+3. assign **Elastic IP addresses** for the server
+4. Setup DNS following by going to **Route 53** and 
+    - example.com for ip address of press
+    - \*.example.com for ip address of 
 5. create a registery called my_namespace/example.com/bench-0001
 6. create a aws user in IAM user
     - check `Provide user access to AWS Management Console`,
