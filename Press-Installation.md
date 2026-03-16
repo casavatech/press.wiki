@@ -1,8 +1,3 @@
----
-id: press
-aliases: []
-tags: []
----
 # setting up server
 1. create 4 ec2 instances with
     - Ubuntu 22.04 LTS (64-bit (x86))
