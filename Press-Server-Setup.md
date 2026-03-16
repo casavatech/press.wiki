@@ -94,12 +94,12 @@ sudo apt install curl -y
 sudo mysql_secure_installation
 ```
 
-Enter current password for root: (Enter your SSH root user password)
-Switch to unix_socket authentication [Y/n]: Y
-Change the root password? [Y/n]: Y
-It will ask you to set new MySQL root password at this step. This can be different from the SSH root user password.
-Remove anonymous users? [Y/n] Y
-Disallow root login remotely? [Y/n]: N
-This is set as N because we might want to access the database from a remote server for using business analytics software like Metabase / PowerBI / Tableau, etc.
-Remove test database and access to it? [Y/n]: Y
-Reload privilege tables now? [Y/n]: Y
+* Enter current password for root: (Enter your SSH root user password)
+* Switch to unix_socket authentication [Y/n]: Y
+* Change the root password? [Y/n]: Y
+* It will ask you to set new MySQL root password at this step. This can be different from the SSH root user password.
+* Remove anonymous users? [Y/n] Y
+* Disallow root login remotely? [Y/n]: N
+* This is set as N because we might want to access the database from a remote server for using business analytics software like Metabase / PowerBI / Tableau, etc.
+* Remove test database and access to it? [Y/n]: Y
+* Reload privilege tables now? [Y/n]: Y
