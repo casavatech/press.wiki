@@ -12,8 +12,8 @@ Lets assume these:
 2. Name it press 
 3. Assign **Elastic IP addresses** for the server
 4. Setup DNS following by going to **Route 53** and 
-    - example.com for ip address of press
-    - \*.example.com for ip address of 
+    - example.com : IP address of press
+    - \*.example.com : IP of n1 server (be careful to use n1 server’s ip, not press server)
 5. Create a AWS Registry called my_namespace/example.com/bench-0001
 6. Create a AWS user in IAM user
     - check `Provide user access to AWS Management Console`,
