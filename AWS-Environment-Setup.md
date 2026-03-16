@@ -3,7 +3,7 @@
     - t3a.medium ( 4gb cpu )
     - 30 gb disk-space gp3, 3000 ips
     - create a key-pair with  name `key_pair_for_press`
-    - allow all traffic from http and https?
+    - allow all traffic from http and https
 
 2. name it press
 3. setting up elastic ip address
