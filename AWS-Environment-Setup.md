@@ -10,12 +10,12 @@ Lets assume these:
     - allow all traffic from http and https
 
 2. Name it press 
-3. assign **Elastic IP addresses** for the server
+3. Assign **Elastic IP addresses** for the server
 4. Setup DNS following by going to **Route 53** and 
     - example.com for ip address of press
     - \*.example.com for ip address of 
-5. create a registery called my_namespace/example.com/bench-0001
-6. create a aws user in IAM user
+5. create a registry called my_namespace/example.com/bench-0001
+6. create a AWS user in IAM user
     - check `Provide user access to AWS Management Console`,
     - select `I want to create and IAM user`,
     - select `Create password` and create your password for the user press-user that you are currently creating and
