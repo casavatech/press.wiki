@@ -1,0 +1,105 @@
+
+
+# Setup password for ubuntu and create user called press and setup its pswrd
+
+```bash
+sudo passwd ubuntu #not set password for user ubuntu
+sudo adduser press
+sudo usermod -aG sudo press
+su press
+cd /home/press/
+```
+
+# Setting up ssh in local machine
+
+```bash
+mkdir -p ~/.ssh
+
+cp /mnt/c/Users/your_user/Downloads/key_pair_for_press.pem ~/.ssh/
+
+# Now, change permissions on the copy in your WSL home directory
+chmod 400 ~/.ssh/key_pair_for_press.pem
+
+# Verify the permissions (should now show -r--------)
+ls -l ~/.ssh/key_pair_for_press.pem
+
+```
+
+`sudo vim ~/.ssh/config`
+
+```bash
+Host press
+    HostName example.com
+    User press
+    IdentityFile ~/.ssh/key_pair_for_press.pem
+```
+
+# setting up ssh in press server
+```bash
+ssh -i ~/.ssh/key_pair_for_press.pem ubuntu@example.com
+su press #enter your password when prompted
+cd
+mkdir .ssh
+chmod 700 ~/.ssh
+sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys
+sudo chmod 600 ~/.ssh/authorized_keys
+sudo chown press:press ~/.ssh/authorized_keys
+```
+
+## installing python essentials
+
+nvm --version: 0.39.7
+npm --version: 11.6.2
+node --version: v24.12.0
+yarn --version: 1.22.22
+python3 --version: Python 3.10.12
+
+redis-server --version: v=6.0.16 sha=00000000:0 malloc=jemalloc-5.2.1 bits=64 build=e91d7986ac6d5bb6
+mariadb --version: Ver 15.1 Distrib 10.6.23-MariaDB
+
+/usr/bin/python*: \[/usr/bin/python3, /usr/bin/python3.10, /usr/bin/python3.11, /usr/bin/python3.12\]
+python3 -m pip --version: pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
+
+pip show setuptools: 81.0.0
+
+```bash
+sudo apt-get update -y
+sudo apt-get upgrade -y
+
+sudo apt-get install git -y
+sudo apt install python3.11 python3.11-dev python3.11-venv python3.11-distutils -y
+
+sudo apt install python3-pip -y
+pip install setuptools==81.0.0 -y
+```
+
+## installting redis mariadb yarn nvm etc.. 
+```bash
+sudo apt install redis-server -y
+sudo apt install mariadb-server mariadb-client -y
+
+```
+
+```bash
+nvm install 24
+nvm use 24
+npm install -g yarn@1.22
+```
+
+```bash
+
+sudo apt-get install xvfb libfontconfig wkhtmltopdf -y
+sudo apt-get install libmysqlclient-dev -y
+sudo apt install curl -y
+sudo mysql_secure_installation
+```
+
+Enter current password for root: (Enter your SSH root user password)
+Switch to unix_socket authentication [Y/n]: Y
+Change the root password? [Y/n]: Y
+It will ask you to set new MySQL root password at this step. This can be different from the SSH root user password.
+Remove anonymous users? [Y/n] Y
+Disallow root login remotely? [Y/n]: N
+This is set as N because we might want to access the database from a remote server for using business analytics software like Metabase / PowerBI / Tableau, etc.
+Remove test database and access to it? [Y/n]: Y
+Reload privilege tables now? [Y/n]: Y
