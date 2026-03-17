@@ -1,5 +1,7 @@
-# NOTE: the steps for all the other server is same but follow this to order when creating the Server
-# Bastion Server, Log Server, Monitor Server, Proxy Server, Database Server
+# In Frappe Site
+
+NOTE: the steps for all the other server is same but follow this to order when creating the Server
+Bastion Server, Log Server, Monitor Server, Proxy Server, Database Server
 
 
  1. create a `Virtual Machine` doctype 
