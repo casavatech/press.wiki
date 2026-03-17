@@ -4,8 +4,10 @@ NOTE:
 # Setting up Time 
 `timedatectl set-timezone "Asia/Kolkata"`
 
-`sudo vim ~/.ssh/config`
+
 # Setting up SSH
+
+`sudo vim ~/.ssh/config`
 
 ```vim
 Host n1_public_ip 
