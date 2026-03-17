@@ -11,7 +11,7 @@ NOTE:
 	- Domain: `example.com`
 	- Seires ( you can put any random values here ) 
 	- Machine type ( t3a.medium / t3a.micro etc.. ) 
-	- SSH Key 
+	- SSH Key :`main-press`
 	- Disk Size ( 20 - 30 GB ) 
 	- Root Disk Size ( 8 GB ) 
 	- Private IP Adress ( optional )
