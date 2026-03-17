@@ -5,7 +5,7 @@ NOTE:
 - Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database Server, Server (App Server) 
 
 
- 1. create a `Virtual Machine` doctype 
+ Create a `Virtual Machine` doctype 
 	- Cluster
 	- Team 
 	- Domain: `example.com`
