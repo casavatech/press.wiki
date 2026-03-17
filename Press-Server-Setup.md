@@ -76,7 +76,11 @@ sudo apt install python3.11 python3.11-dev python3.11-venv python3.11-distutils 
 sudo apt install python3-pip -y
 pip install setuptools==81.0.0 -y
 ```
-
+or
+```bash
+sudo apt install redis-server=5:6.0.16-1ubuntu1.1 -y
+sudo apt install mariadb-server=1:10.6.23-0ubuntu0.22.04.1 mariadb-client=1:10.6.23-0ubuntu0.22.04.1 -y
+```
 ## installting redis mariadb yarn nvm etc.. 
 ```bash
 sudo apt install redis-server=6:6.0.16-1 -y
