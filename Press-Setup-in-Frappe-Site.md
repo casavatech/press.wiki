@@ -20,16 +20,21 @@ In frappe website
     - plan type ( you might need create a new doc for this ) 
     - Price indian : 0 & USD : 0
     - Cloud Provider
+<img width="1163" height="865" alt="image" src="https://github.com/user-attachments/assets/26916814-4b09-4d00-827a-62fe4b9cd0a3" />
+<img width="1164" height="267" alt="image" src="https://github.com/user-attachments/assets/88ae4559-85de-46fa-bffb-eb0505848e76" />
 
 ## press settings
     - details
         - domain: example.com
         - default cluster 
+<img width="1170" height="434" alt="image" src="https://github.com/user-attachments/assets/743efca5-4e7d-49b4-8bb8-82fe807ce457" />
+
     - Infrastructure
         - Certbot Directory: /home/press/.certbot
         - Webroot Directory: /home/press/.certbot/.webroot
         - EFF Registration Email: your_email_address
         - RSA Key Size: 4096
+<img width="1169" height="354" alt="image" src="https://github.com/user-attachments/assets/b25a7a4a-3dc6-4f82-815f-7cab371e573e" />
 
     - Docker
         - Docker Registry URL, 
@@ -42,6 +47,8 @@ In frappe website
         - Build Directory: /home/press/press-bench/.docker-builds
 
  
+![18475d37c778ca6f948fa7684b7bb80c6d39fd7de51fb28495f400d35a892dd9 copy](https://github.com/user-attachments/assets/bc895e08-2097-4437-95f7-5b5d0c7752d1)
+
 
 
 ## setup root domain
