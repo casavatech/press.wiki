@@ -49,3 +49,9 @@ ssh root@n1.example.com
 usermod -u 1001 ubuntu
 exit
 ```
+# and only for Server( App server) 
+```bash
+ssh root@f1.example.com
+chmod 666 /var/run/docker.sock 
+exit
+```
