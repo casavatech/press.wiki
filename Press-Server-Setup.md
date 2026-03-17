@@ -79,8 +79,13 @@ pip install setuptools==81.0.0 -y
 
 ## installting redis mariadb yarn nvm etc.. 
 ```bash
-sudo apt install redis-server -y
-sudo apt install mariadb-server mariadb-client -y
+sudo apt install redis-server=6:6.0.16-1 -y
+
+# Add repo key and sources (example for Ubuntu jammy)
+curl -LsS https://mariadb.org/mariadb_release_signing_key.pgp | sudo gpg --dearmor -o /etc/apt/keyrings/mariadb-keyring.gpg
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/mariadb-keyring.gpg] https://deb.mariadb.org/10.6/ubuntu jammy main" | sudo tee /etc/apt/sources.list.d/mariadb.list
+sudo apt update
+sudo apt install mariadb-server=1:10.6.23-mariadb1
 
 ```
 
