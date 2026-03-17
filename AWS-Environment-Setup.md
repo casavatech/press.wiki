@@ -1,6 +1,6 @@
 Lets assume these:
 - Your public website/base url for this tutorial is example.com
-- Press UI will be accessible to users at example.com/dashboard after they signup in your [example.com](http://example.com/).
+- Press UI will be accessible to users at `example.com/dashboard` after login.
 
 1. Create an ec2 instances with
     - Ubuntu 22.04 LTS (64-bit (x86))
