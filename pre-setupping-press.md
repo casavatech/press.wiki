@@ -1,5 +1,7 @@
 # In frappe website
 
+
+
 - create a new Team ( optional ) 
 - create a cluster with AWS as the provider  and fill the following
 	- Name 
@@ -10,6 +12,12 @@
 	- AWS
 	- check ` Enable Autoscaling`
 
+- server plan & database plan  & proxy plan 
+    - Title
+    - plan type ( you might need create a new doc for this ) 
+    - Price indian : 0 & USD : 0
+    - Cloud Provider
+
 - press settings
     - details
         - domain: example.com
@@ -19,6 +27,7 @@
         - Webroot Directory: /home/press/.certbot/.webroot
         - EFF Registration Email: your_email_address
         - RSA Key Size: 4096
+
     - Docker
         - Docker Registry URL, 
         - namespace  : my_namespace
@@ -29,10 +38,7 @@
         - Clone Directory: /home/press/press-bench/.clones ( NOTE: verify that this is already present in the server)
         - Build Directory: /home/press/press-bench/.docker-builds
 
-- server plan
-    - Title
-    - plan type
-    - Price indian : 0 & USD : 0
+ 
 
 
 - setup root domain
