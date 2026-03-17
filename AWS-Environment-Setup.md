@@ -32,6 +32,6 @@ Lets assume these:
 
 ---
 
-<img width="996" height="778" alt="image" src="https://github.com/user-attachments/assets/afa92fff-5945-4ef5-990d-e8a209f89049" />
+<img width="976" height="796" alt="image" src="https://github.com/user-attachments/assets/3403a840-b5a0-43a0-8b48-5bd96096fdfd" />
 <img width="974" height="891" alt="image" src="https://github.com/user-attachments/assets/bea5a4a0-af34-4ce3-877f-a79fd506eef0" />
 
