@@ -15,13 +15,13 @@ cd /home/press/
 ```bash
 mkdir -p ~/.ssh
 
-cp /mnt/c/Users/your_user/Downloads/key_pair_for_press.pem ~/.ssh/
+cp /mnt/c/Users/your_user/Downloads/main-press.pem ~/.ssh/
 
 # Now, change permissions on the copy in your WSL home directory
-chmod 400 ~/.ssh/key_pair_for_press.pem
+chmod 400 ~/.ssh/main-press.pem
 
 # Verify the permissions (should now show -r--------)
-ls -l ~/.ssh/key_pair_for_press.pem
+ls -l ~/.ssh/main-press.pem
 
 ```
 
@@ -31,12 +31,12 @@ ls -l ~/.ssh/key_pair_for_press.pem
 Host press
     HostName example.com
     User press
-    IdentityFile ~/.ssh/key_pair_for_press.pem
+    IdentityFile ~/.ssh/main-press.pem
 ```
 
 # setting up ssh in press server
 ```bash
-ssh -i ~/.ssh/key_pair_for_press.pem ubuntu@example.com
+ssh -i ~/.ssh/main-press.pem ubuntu@example.com
 su press #enter your password when prompted
 cd
 mkdir .ssh
