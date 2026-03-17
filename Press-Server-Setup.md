@@ -126,9 +126,11 @@ sudo mysql_secure_installation
 * Reload privilege tables now? [Y/n]: Y
 
 
-# setting up frappe & press in app server
+# setting up press
 
 `sudo vim /etc/mysql/my.cnf`
+
+Add the below code block at the bottom of the file;
 
 ```vim
 [mysqld]
