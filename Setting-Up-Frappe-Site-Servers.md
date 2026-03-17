@@ -3,7 +3,7 @@
 NOTE: 
 - The steps for all the server is same but follow this to order when creating the Server: 
 - Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database Server, Server (App Server) 
-- You can also create VM manually and update the status to running 
+- You can also create VM manually by following steps 1-4 in [[AWS Environment Setup]] and update the status to running 
 
  1. create a `Virtual Machine` doctype 
 	- Cluster
