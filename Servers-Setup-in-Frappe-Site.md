@@ -17,7 +17,7 @@ NOTE:
 	- Private IP Adress ( optional )
 - You can also create VM manually by following steps 1-4 in [[AWS Environment Setup]] and update the status to running 
 2. Configure server by following this after `ssh press` [[server setup]]
-3. Hostname (b1,c1,l1,a1,n1,m1)
+3. Hostname (b1,c1,l1,a1,n1,m1,f1)
 4. Plan
 5. Cluster
 6. Provider: AWS Provider
