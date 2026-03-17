@@ -29,3 +29,9 @@ Lets assume these:
     - Scroll down to Access Keys and Select Create access key.
     - Select as shown and click on Next.
     -  Make sure you download the .csv and save it somewhere safe
+
+---
+
+<img width="996" height="778" alt="image" src="https://github.com/user-attachments/assets/afa92fff-5945-4ef5-990d-e8a209f89049" />
+<img width="974" height="891" alt="image" src="https://github.com/user-attachments/assets/bea5a4a0-af34-4ce3-877f-a79fd506eef0" />
+
