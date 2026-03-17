@@ -16,6 +16,9 @@ NOTE:
 	- Root Disk Size ( 8 GB ) 
 	- Private IP Adress ( optional )
 - You can also create VM manually by following steps 1-4 in [[AWS Environment Setup]] and update the status to running 
+<img width="1167" height="681" alt="image" src="https://github.com/user-attachments/assets/5c9699b4-7e4c-4522-a3f9-d24d70a643d7" />
+<img width="1165" height="403" alt="image" src="https://github.com/user-attachments/assets/98d8baf8-2018-4dae-b91c-34322bb3fdaf" />
+
 2. Configure server by following this after `ssh press` [[server setup]]
 3. Hostname (b1,c1,l1,a1,n1,m1,f1)
 4. Plan
