@@ -35,4 +35,4 @@ NOTE:
 
 ---
 
-- you can also create server manually an
+- please refer to [[FAQ]] for any errors arising during this period
