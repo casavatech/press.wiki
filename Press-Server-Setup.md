@@ -153,7 +153,7 @@ bench init --frappe-branch version-15 frappe-bench
 
 cd frappe-bench/
 
-chmod -R o+rx /home/press-user/
+chmod -R o+rx /home/press/
 
 bench new-site example.com
 
