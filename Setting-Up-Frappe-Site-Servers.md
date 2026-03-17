@@ -1,9 +1,9 @@
-# In Frappe Site
+
 
 NOTE: 
 - The steps for all the server is same but follow this to order when creating the Server: 
 - Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database Server, Server (App Server) 
-- You can also create VM manually by following steps 1-4 in [[AWS Environment Setup]] and update the status to running 
+
 
  1. create a `Virtual Machine` doctype 
 	- Cluster
@@ -15,7 +15,7 @@ NOTE:
 	- Disk Size ( 20 - 30 GB ) 
 	- Root Disk Size ( 8 GB ) 
 	- Private IP Adress ( optional )
-
+- You can also create VM manually by following steps 1-4 in [[AWS Environment Setup]] and update the status to running 
 2. Configure server by following this after `ssh press` [[server setup]]
 2. Hostname (b1,c1,l1,a1,n1,m1)
 3. Plan
