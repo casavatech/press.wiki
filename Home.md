@@ -5,3 +5,4 @@ here is how to setup press locally
 2. [[Press Server Setup]]
 3. [[Press Pre‐Setup in Frappe]]
 4. [[Setting Up Frappe Site Servers]]
+5. [[Setting Up Frappe Marketplace Apps]]
