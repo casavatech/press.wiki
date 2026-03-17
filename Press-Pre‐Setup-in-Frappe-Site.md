@@ -2,8 +2,8 @@ In frappe website
 
 
 
-- create a new Team ( optional ) 
-- create a cluster with AWS as the provider  and fill the following
+## create a new Team ( optional ) 
+## create a cluster with AWS as the provider  and fill the following
 	- Name 
 	- provisioning 
 	    - Region 
@@ -12,13 +12,13 @@ In frappe website
 	- AWS
 	- check ` Enable Autoscaling`
 
-- server plan & database plan  & proxy plan 
+## server plan & database plan  & proxy plan 
     - Title
     - plan type ( you might need create a new doc for this ) 
     - Price indian : 0 & USD : 0
     - Cloud Provider
 
-- press settings
+## press settings
     - details
         - domain: example.com
         - default cluster 
@@ -41,7 +41,7 @@ In frappe website
  
 
 
-- setup root domain
+## setup root domain
     - domain : example.com
     - default cluster 
     - team 
