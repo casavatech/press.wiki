@@ -160,8 +160,4 @@ cd press-bench/sites/
 }
 ```
 
-```bash
-ssh root@f1.example.com
-chmod 666 /var/run/docker.sock 
-exit
-```
+
