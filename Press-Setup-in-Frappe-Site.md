@@ -60,3 +60,6 @@ In frappe website
     - aws secret access key : the secret key by creating a press user ( same as docker access key)
     - AWS Region : ap-south-1
     - click `obtain Certificate`
+
+![cf215f56ba55691adb6bf21d63b45de86f12e3bbb033058d5fe48627d8511403 copy](https://github.com/user-attachments/assets/dd8b0116-9611-4632-b34a-da8b22db4844)
+
