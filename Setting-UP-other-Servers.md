@@ -23,6 +23,12 @@ Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database S
 7. check `public db`
 - save it & in `Actions` button click prepare Server & then Setup Server
 - for App server specifcally following are also needed
+	- Set Proxy Server to n1.example.com
+	- Set Database Server to m1.example.com
+	- save and Actions → Setup Server
+	- tick Use for Build in SSH section
+	- Select your build server : f1.example.com
+
 
 ---
 
