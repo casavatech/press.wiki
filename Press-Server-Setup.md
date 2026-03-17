@@ -48,17 +48,17 @@ sudo chown press:press ~/.ssh/authorized_keys
 
 ## installing python essentials
 
-nvm --version: 0.39.7
-npm --version: 11.6.2
-node --version: v24.12.0
-yarn --version: 1.22.22
-python3 --version: Python 3.10.12
+* nvm --version: 0.39.7
+* npm --version: 11.6.2
+* node --version: v24.12.0
+* yarn --version: 1.22.22
+* python3 --version: Python 3.10.12
 
-redis-server --version: v=6.0.16 sha=00000000:0 malloc=jemalloc-5.2.1 bits=64 build=e91d7986ac6d5bb6
-mariadb --version: Ver 15.1 Distrib 10.6.23-MariaDB
+* redis-server --version: v=6.0.16 sha=00000000:0 malloc=jemalloc-5.2.1 bits=64 build=e91d7986ac6d5bb6
+* mariadb --version: Ver 15.1 Distrib 10.6.23-MariaDB
 
-/usr/bin/python*: \[/usr/bin/python3, /usr/bin/python3.10, /usr/bin/python3.11, /usr/bin/python3.12\]
-python3 -m pip --version: pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
+* /usr/bin/python*: \[/usr/bin/python3, /usr/bin/python3.10, /usr/bin/python3.11, /usr/bin/python3.12\]
+* python3 -m pip --version: pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
 
 pip show setuptools: 81.0.0
 
