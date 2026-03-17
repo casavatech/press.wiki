@@ -171,15 +171,15 @@ bench --site example.com enable-scheduler
 
 bench --site example.com set-maintenance-mode off
 
-sudo bench setup production press-user
+sudo bench setup production press
 
 bench setup nginx
 
 sudo supervisorctl restart all
 
-sudo bench setup production press-user
+sudo bench setup production press
 
-cd /home/press-user/frappe-bench/
+cd /home/press/frappe-bench/
 
 bench config dns_multitenant on
 
@@ -211,7 +211,7 @@ mkdir .certbot
 cd .certbot
 mkdir .webroot
 cd
-cd press-bench # or whatever your bench directory is
+cd frappe-bench # or whatever your bench directory is
 mkdir .clones
 mkdir .docker-builds
 cd
@@ -220,7 +220,7 @@ sudo pip3 install certbot-dns-route53 # run this outside bench directory, don't 
 
 ```bash
 ssh press # or whatever your setup was.
-cd press-bench/sites/
+cd frappe-bench/sites/
 
 ```
 `sudo vim common_site_config.json`
