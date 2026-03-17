@@ -60,6 +60,9 @@ sudo chown press:press ~/.ssh/authorized_keys
 * /usr/bin/python*: \[/usr/bin/python3, /usr/bin/python3.10, /usr/bin/python3.11, /usr/bin/python3.12\]
 * python3 -m pip --version: pip 22.0.2 from /usr/lib/python3/dist-packages/pip (python 3.10)
 
+- inside frappe bench
+     - python --version: 3.11.15
+     - bench --version: 5.29.1
 pip show setuptools: 81.0.0
 
 ```bash
