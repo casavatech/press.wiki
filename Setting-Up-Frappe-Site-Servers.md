@@ -40,5 +40,5 @@ NOTE:
 - Log Server
 - Monitor Token (optional)
 - Press Monitoring Password (optional)
-
-- please refer to [[FAQ]] for any errors arising during this period
+---
+##### please refer to [[FAQ]] for any errors arising during this period
