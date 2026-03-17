@@ -6,7 +6,7 @@ Lets assume these:
     - Ubuntu 22.04 LTS (64-bit (x86))
     - t3a.medium ( 4gb cpu )
     - 30 gb disk-space gp3, 3000 ips
-    - create a key-pair with  name `key_pair_for_press`
+    - create a key-pair with  name `main-press`
     - allow all traffic from http, https and ssh
 
 2. Name it press 
