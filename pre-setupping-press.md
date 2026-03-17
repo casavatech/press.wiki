@@ -1,19 +1,19 @@
-# in frappe website
+# In frappe website
 
 - create a new Team ( optional ) 
 - create a cluster with AWS as the provider  and fill the following
-> >   - Name 
-> >   - provisioning 
-> >       - Region 
-> >       - ssh key ( should be the same name as  press ssh key )
-> >       - Availablity Zone
-> >   - AWS 
-> >   - check  Enable Autoscaling
+	- Name 
+	- provisioning 
+	    - Region 
+	    - ssh key ( should be the same name as  press ssh key )
+	    - Availability Zone
+	- AWS
+	- check ` Enable Autoscaling`
 
 - press settings
     - details
         - domain: example.com
-        - default cluster : default
+        - default cluster 
     - Infrastructure
         - Certbot Directory: /home/press/.certbot
         - Webroot Directory: /home/press/.certbot/.webroot
@@ -37,8 +37,8 @@
 
 - setup root domain
     - domain : example.com
-    - default cluster : default
-    - team : Administrator
+    - default cluster 
+    - team 
     - DNS Provider : AWS Route s3
     - Aws Access key : the access key by creating a press user ( same as docker access key)
     - aws secret access key : the secret key by creating a press user ( same as docker access key)
