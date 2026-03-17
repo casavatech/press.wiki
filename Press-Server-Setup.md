@@ -103,3 +103,65 @@ sudo mysql_secure_installation
 * This is set as N because we might want to access the database from a remote server for using business analytics software like Metabase / PowerBI / Tableau, etc.
 * Remove test database and access to it? [Y/n]: Y
 * Reload privilege tables now? [Y/n]: Y
+
+
+# Setting up https & other utitlities
+
+```bash
+cd
+mkdir .certbot
+cd .certbot
+mkdir .webroot
+cd
+cd press-bench # or whatever your bench directory is
+mkdir .clones
+mkdir .docker-builds
+cd
+sudo pip3 install certbot-dns-route53 # run this outside bench directory, don't miss the sudo
+```
+
+```bash
+ssh press # or whatever your setup was.
+cd press-bench/sites/
+
+```
+`sudo vim common_site_config.json`
+
+```vim
+{
+    "background_workers": 1,
+    "dns_multitenant": true,
+    "file_watcher_port": 6787,
+    "frappe_user": "press",
+    "gunicorn_workers": 5,
+    "live_reload": true,
+    "rebase_on_pull": false,
+    "redis_cache": "redis://127.0.0.1:13000",
+    "redis_queue": "redis://127.0.0.1:11000",
+    "redis_socketio": "redis://127.0.0.1:13000",
+    "restart_supervisor_on_update": true,
+    "restart_systemd_on_update": false,
+    "serve_default_site": true,
+    "shallow_clone": true,
+    "socketio_port": 9000,
+    "use_redis_auth": false,
+    "webserver_port": 8000,
+    "workers": {
+        "build": {
+            "timeout": 2400
+        },
+        "sync": {
+            "timeout": 300
+        },
+        "auto-scale": {
+            "timeout": 18000
+        }
+    }
+}
+```
+
+```bash
+ssh root@f1.example.com
+chmod 666 /var/run/docker.sock 
+exit
+```
