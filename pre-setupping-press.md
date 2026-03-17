@@ -6,5 +6,6 @@
       - ssh key ( should be the same name as  press ssh key )
       - Availablity Zone
   - AWS 
+  - check  Enable Autoscaling
 
 
