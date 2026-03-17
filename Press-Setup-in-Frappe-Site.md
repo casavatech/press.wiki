@@ -11,6 +11,9 @@ In frappe website
 	    - Availability Zone
 	- AWS
 	- check ` Enable Autoscaling`
+![Uploading 34dd93c8e1eea53095c5e29a9e7e98d06a8a085f4eab96637133299abfc905fc.png…]()
+<img width="1169" height="889" alt="b08e8e5dc568e7dbf023e4681a1f97ed994f5979f23f11ff2cd2b8663326c04a" src="https://github.com/user-attachments/assets/ea874a30-1dda-4fcc-bc85-a4fd159d4b37" />
+
 
 ## server plan & database plan  & proxy plan 
     - Title
