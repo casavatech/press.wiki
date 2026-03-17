@@ -1,8 +1,11 @@
 NOTE:
 - follow the same steps for all the server here we are just using proxy ( n1 ) as an example
 
-`sudo vim ~/.ssh/config`
+# Setting up Time 
+`timedatectl set-timezone "Asia/Kolkata"`
 
+`sudo vim ~/.ssh/config`
+# Setting up SSH
 
 ```vim
 Host n1_public_ip 
