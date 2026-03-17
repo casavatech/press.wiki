@@ -14,6 +14,8 @@ Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database S
 	- Disk Size ( 20 - 30 GB ) 
 	- Root Disk Size ( 8 GB ) 
 	- Private IP Adress ( optional )
+
+2. Configure server by following this after `ssh press` [[server setup]]
 2. Hostname (b1,c1,l1,a1,n1,m1)
 3. Plan
 4. Cluster
