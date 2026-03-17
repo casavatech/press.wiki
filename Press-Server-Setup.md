@@ -63,7 +63,8 @@ sudo chown press:press ~/.ssh/authorized_keys
 - inside frappe bench
      - python --version: 3.11.15
      - bench --version: 5.29.1
-pip show setuptools: 81.0.0
+     - bench list-apps : [ frappe 15.101.5 version-15, press  0.7.0 develop]
+     - pip show setuptools: 81.0.0
 
 ```bash
 sudo apt-get update -y
