@@ -102,6 +102,7 @@ sudo apt install mariadb-client=1:10.6.23-mariadb1
 ```
 
 ```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 nvm install 24
 nvm use 24
 npm install -g yarn@1.22
