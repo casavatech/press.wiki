@@ -87,6 +87,14 @@ echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/mariadb-keyring.gpg] https://d
 sudo apt update
 sudo apt install mariadb-server=1:10.6.23-mariadb1
 
+# Add MariaDB 10.6 repo (Ubuntu jammy example)
+sudo apt install software-properties-common dirmngr apt-transport-https lsb-release ca-certificates
+sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror1.mariadb.org/repo/10.6/ubuntu jammy main'
+sudo apt update
+sudo apt install mariadb-client=1:10.6.23-mariadb1
+
+
 ```
 
 ```bash
