@@ -36,9 +36,9 @@ NOTE:
 
 ---
 In Press settings -> Infrastucture
-- Monitor Server
-- Log Server
-- Monitor Token (optional)
-- Press Monitoring Password (optional)
+        - Monitor Server
+	- Log Server
+	- Monitor Token (optional)
+	- Press Monitoring Password (optional)
 
 - please refer to [[FAQ]] for any errors arising during this period
