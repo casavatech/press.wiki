@@ -115,7 +115,7 @@ sudo apt install curl -y
 sudo mysql_secure_installation
 ```
 
-* Enter current password for root: (Enter your SSH root user password)
+* Enter current password for root: (Enter enter)
 * Switch to unix_socket authentication [Y/n]: Y
 * Change the root password? [Y/n]: Y
 * It will ask you to set new MySQL root password at this step. This can be different from the SSH root user password.
@@ -125,61 +125,6 @@ sudo mysql_secure_installation
 * Remove test database and access to it? [Y/n]: Y
 * Reload privilege tables now? [Y/n]: Y
 
-
-# Setting up https & other utitlities
-
-```bash
-cd
-mkdir .certbot
-cd .certbot
-mkdir .webroot
-cd
-cd press-bench # or whatever your bench directory is
-mkdir .clones
-mkdir .docker-builds
-cd
-sudo pip3 install certbot-dns-route53 # run this outside bench directory, don't miss the sudo
-```
-
-```bash
-ssh press # or whatever your setup was.
-cd press-bench/sites/
-
-```
-`sudo vim common_site_config.json`
-
-```vim
-{
-    "background_workers": 1,
-    "dns_multitenant": true,
-    "file_watcher_port": 6787,
-    "frappe_user": "press",
-    "gunicorn_workers": 5,
-    "live_reload": true,
-    "rebase_on_pull": false,
-    "redis_cache": "redis://127.0.0.1:13000",
-    "redis_queue": "redis://127.0.0.1:11000",
-    "redis_socketio": "redis://127.0.0.1:13000",
-    "restart_supervisor_on_update": true,
-    "restart_systemd_on_update": false,
-    "serve_default_site": true,
-    "shallow_clone": true,
-    "socketio_port": 9000,
-    "use_redis_auth": false,
-    "webserver_port": 8000,
-    "workers": {
-        "build": {
-            "timeout": 2400
-        },
-        "sync": {
-            "timeout": 300
-        },
-        "auto-scale": {
-            "timeout": 18000
-        }
-    }
-}
-```
 
 # setting up frappe & press in app server
 
@@ -251,4 +196,61 @@ sudo ln -s /snap/bin/certbot /usr/bin/certbot
 sudo apt install python3-certbot-nginx
 
 sudo certbot --nginx
+```
+
+
+
+# Setting up https & other utitlities
+
+```bash
+cd
+mkdir .certbot
+cd .certbot
+mkdir .webroot
+cd
+cd press-bench # or whatever your bench directory is
+mkdir .clones
+mkdir .docker-builds
+cd
+sudo pip3 install certbot-dns-route53 # run this outside bench directory, don't miss the sudo
+```
+
+```bash
+ssh press # or whatever your setup was.
+cd press-bench/sites/
+
+```
+`sudo vim common_site_config.json`
+
+```vim
+{
+    "background_workers": 1,
+    "dns_multitenant": true,
+    "file_watcher_port": 6787,
+    "frappe_user": "press",
+    "gunicorn_workers": 5,
+    "live_reload": true,
+    "rebase_on_pull": false,
+    "redis_cache": "redis://127.0.0.1:13000",
+    "redis_queue": "redis://127.0.0.1:11000",
+    "redis_socketio": "redis://127.0.0.1:13000",
+    "restart_supervisor_on_update": true,
+    "restart_systemd_on_update": false,
+    "serve_default_site": true,
+    "shallow_clone": true,
+    "socketio_port": 9000,
+    "use_redis_auth": false,
+    "webserver_port": 8000,
+    "workers": {
+        "build": {
+            "timeout": 2400
+        },
+        "sync": {
+            "timeout": 300
+        },
+        "auto-scale": {
+            "timeout": 18000
+        }
+    }
+}
 ```
