@@ -1,8 +1,9 @@
 # In Frappe Site
 
-NOTE: The steps for all the server is same but follow this to order when creating the Server: 
-Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database Server, Server (App Server) 
-
+NOTE: 
+- The steps for all the server is same but follow this to order when creating the Server: 
+- Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database Server, Server (App Server) 
+- You can also create VM manually and update the status to running 
 
  1. create a `Virtual Machine` doctype 
 	- Cluster
@@ -34,4 +35,4 @@ Bastion Server, NFS Server, Log Server, Monitor Server, Proxy Server, Database S
 
 ---
 
-# 
+- you can also create server manually an
