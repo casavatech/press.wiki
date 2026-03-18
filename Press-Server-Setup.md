@@ -1,6 +1,20 @@
+# Press Server Installation Guide
 
+## Server configuration
+The guide assumes that, you are configuring Press Server on AWS env, but this can apply for other cloud providers like (Azure, Hetzner, OCP ..etc).
+Following is the configuration which we have tried out.
 
-# Setup password for ubuntu
+| Category              | Details                          |
+|----------------------|----------------------------------|
+| Operating System     | Ubuntu                           |
+| Version              | 22.04                            |
+| Instance Type        | t3a.medium                       |
+| CPU / Memory         | 4 GB RAM                         |
+| Disk Space           | 30 GB (gp3)                      |
+| Disk Performance     | 3000 IOPS                        |
+ 
+
+## Setup password for ubuntu
 
 ```bash
 sudo passwd ubuntu #not set password for user ubuntu
@@ -13,7 +27,7 @@ su press
 cd /home/press/
 ```
 
-# Setting up ssh in local machine
+## Setting up ssh in local machine
 This is to setup the user's machine (laptop), so that user can ssh to the press server.
 ### 1. Linux / Mac Machine (Laptop)
 ```bash
