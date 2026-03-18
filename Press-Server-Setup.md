@@ -163,10 +163,14 @@ The press server needs the following software's to be locally available on the m
 
 
 - inside frappe bench
-     - python --version: 3.11.15
-     - bench --version: 5.29.1
-     - bench list-apps : [ frappe 15.101.5 version-15, press  0.7.0 develop]
-     - pip show setuptools: 81.0.0
+
+| Serial No. | Tools      | Version  | Command             |
+| ---------- | ---------- | -------- | ------------------- |
+| 1          | python     | 3.11.15  | python --version    |
+| 2          | bench      | 5.29.1   | bench --version     |
+| 3          | frappe     | 15.101.5 | bench list-apps     |
+| 4          | press      | 0.7.0    | bench list-apps     |
+| 5          | setuptools | 81.0.0   | pip show setuptools |
 
 ```bash
 sudo apt-get update -y
