@@ -55,13 +55,20 @@ Add the below entries to the config file
 Host press
     HostName example.com #Provide the right host name or the Public IP address from the AWS EC2 Instance
     User press
-    IdentityFile ~/.ssh/main-press.pem
+    IdentityFile ~/.ssh/main-press.pem  #Location of =the .pem file
 ```
 ### 2. Windows Machine
 TODO: To be added
 
-## Setup password for ubuntu
+##Connecting to the Press Server
+Given, we have configured the ssh, keys and the host file, now you will be able to login to the press server by ssh to the press server
+at this step you will be logging in using the default ubuntu user. Once the user is logged in using the ubuntu user, we will be creating the press user on the press server
 
+```bash
+ssh ubuntu@press #We are logging in using the ubuntu user, as the press user is not yet created.
+```
+
+## Setup password for ubuntu
 ```bash
 sudo passwd ubuntu #not set password for user ubuntu
 ```
