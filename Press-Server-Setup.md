@@ -6,7 +6,7 @@
 sudo passwd ubuntu #not set password for user ubuntu
 ```
 ### Setup press user and password
-```
+```bash
 sudo adduser press
 sudo usermod -aG sudo press
 su press
@@ -40,16 +40,27 @@ Host press
 ### 2. Windows Machine
 TODO: To be added
 
-# setting up ssh in press server
+### setting up ssh in press server
+Once the Press server is setup and press user is configured, it is important to copy the authorized keys from the default ubuntu user to the press user, this is required for the user to login to press server from the laptop or users system, if this is not configured, the user will be able to login only as ubuntu user and not press user even if the .pem key is poresent.
+
+Below we do the following
+1. copy the authorized keys from ubuntu user to press user.
+Login to the press user as ubuntu user
 ```bash
 ssh -i ~/.ssh/main-press.pem ubuntu@example.com
+```
+2. After login as ubuntu user, switch to press user
+```bash 
 su press #enter your password when prompted
-cd
-mkdir .ssh
-chmod 700 ~/.ssh
-sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys
-sudo chmod 600 ~/.ssh/authorized_keys
-sudo chown press:press ~/.ssh/authorized_keys
+```
+3. Once logged in as press user, you will be in the home directory of the press user, create an .ssh folder in the press user home directory. This is required to copy the authorized keys from ubuntu to press user, the authorized keys will be residing in the .ssh folder.
+```bash
+cd # This command defaults to the logged in user's home directory
+mkdir .ssh #create .ssh folder
+chmod 700 ~/.ssh #set folder permissions
+sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys #copy authorised keys from ubuntu user to press user
+sudo chmod 600 ~/.ssh/authorized_keys #set permissions to the copied keys
+sudo chown press:press ~/.ssh/authorized_keys #set ownership to press user
 ```
 
 ## installing python essentials
