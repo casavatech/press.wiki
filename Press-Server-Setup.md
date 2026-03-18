@@ -4,6 +4,8 @@
 The guide assumes that, you are configuring Press Server on AWS env, but this can apply for other cloud providers like (Azure, Hetzner, OCP ..etc).
 Following is the configuration which we have tried out.
 
+Create an AWS EC2 instance with the below configuration
+
 | Category              | Details                          |
 |----------------------|----------------------------------|
 | Operating System     | Ubuntu                           |
@@ -13,29 +15,30 @@ Following is the configuration which we have tried out.
 | Disk Space           | 30 GB (gp3)                      |
 | Disk Performance     | 3000 IOPS                        |
  
+The current disk space is set as 30 GB, this is to reduce the cost, AWS always gives an option to increase the size of the EBS volume, the vice versa is not possible, which means you cannot downgrade the size of the EBS volume.
 
-## Setup password for ubuntu
+Once EC2 instance is up and running, Create an Elastic IP and attach it to the instance, 
+1. The elastic IP is required to have a static IP for the press server. 
+2. Create a key pair (.pem) and download it to your local machine, save it to users download folder
 
 ```bash
-sudo passwd ubuntu #not set password for user ubuntu
-```
-### Setup press user and password
-```bash
-sudo adduser press
-sudo usermod -aG sudo press
-su press
-cd /home/press/
+~/Downloads/<aws>.pem
 ```
 
-## Setting up ssh in local machine
-This is to setup the user's machine (laptop), so that user can ssh to the press server.
+## Configuring the local machine (user's Laptop)
+Once the EC2 instance is up and running, the user's local machine needs to be configured, so that user can ssh to the newly created Press server. 
+if you are using a Linux / Mac machine, follow the below steps
 ### 1. Linux / Mac Machine (Laptop)
 ```bash
-mkdir -p ~/.ssh
+cd #navigate the user to home directory
 
-cp /mnt/c/Users/your_user/Downloads/main-press.pem ~/.ssh/
+#Create a .ssh folder inside the user's home directory
+mkdir -p ~/.ssh 
 
-# Now, change permissions on the copy in your WSL home directory
+# copy the earlier downloaded .pem file to the newly created .ssh folder inside the user's home directory
+cp ~/Downloads/main-press.pem ~/.ssh/ 
+
+# Now, change permissions of the copied .pem file in your home directory
 chmod 400 ~/.ssh/main-press.pem
 
 # Verify the permissions (should now show -r--------)
@@ -53,6 +56,21 @@ Host press
 ```
 ### 2. Windows Machine
 TODO: To be added
+
+## Setup password for ubuntu
+
+```bash
+sudo passwd ubuntu #not set password for user ubuntu
+```
+### Setup press user and password
+```bash
+sudo adduser press
+sudo usermod -aG sudo press
+su press
+cd /home/press/
+```
+
+
 
 ### setting up ssh in press server
 Once the Press server is setup and press user is configured, it is important to copy the authorized keys from the default ubuntu user to the press user, this is required for the user to login to press server from the laptop or users system, if this is not configured, the user will be able to login only as ubuntu user and not press user even if the .pem key is poresent.
