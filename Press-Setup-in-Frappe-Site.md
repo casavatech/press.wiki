@@ -7,8 +7,7 @@ In frappe website
 	- Name 
 	- provisioning 
 	    - Region 
-	    - ssh key ( should be the same name as  press ssh key, you can get value by running `cat ~/.ssh/authorized_keys
-` )
+	    - ssh key ( should be the same name as  press ssh key, you can get value by running `cat ~/.ssh/authorized_keys` )
 	    - Availability Zone
 	- AWS
 	- check ` Enable Autoscaling`
