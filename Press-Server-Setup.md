@@ -60,7 +60,7 @@ Host press
 ### 2. Windows Machine
 TODO: To be added
 
-##Connecting to the Press Server
+## Connecting to the Press Server
 Given, we have configured the ssh, keys and the host file, now you will be able to login to the press server by ssh to the press server
 at this step you will be logging in using the default ubuntu user. Once the user is logged in using the ubuntu user, we will be creating the press user on the press server
 
@@ -68,10 +68,13 @@ at this step you will be logging in using the default ubuntu user. Once the user
 ssh ubuntu@press #We are logging in using the ubuntu user, as the press user is not yet created.
 ```
 
-## Setup password for ubuntu
+### Setup password for ubuntu
+Given there is no default password is not set for ubuntu, we are now setting up the password for ubuntu user
 ```bash
-sudo passwd ubuntu #not set password for user ubuntu
+#The below command will prompt the user for new password 
+sudo passwd ubuntu 
 ```
+
 ### Setup press user and password
 ```bash
 sudo adduser press
