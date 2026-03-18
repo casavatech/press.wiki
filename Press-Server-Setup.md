@@ -29,6 +29,8 @@ Once EC2 instance is up and running, Create an Elastic IP and attach it to the i
 Once the EC2 instance is up and running, the user's local machine needs to be configured, so that user can ssh to the newly created Press server. 
 if you are using a Linux / Mac machine, follow the below steps
 ### 1. Linux / Mac Machine (Laptop)
+setting up ssh folder, copying the key and its permissions
+
 ```bash
 cd #navigate the user to home directory
 
@@ -45,12 +47,13 @@ chmod 400 ~/.ssh/main-press.pem
 ls -l ~/.ssh/main-press.pem
 
 ```
-
+Create the ssh config file and open the same using vim editor
 `sudo vim ~/.ssh/config`
 
+Add the below entries to the config file
 ```bash
 Host press
-    HostName example.com
+    HostName example.com #Provide the right host name or the Public IP address from the AWS EC2 Instance
     User press
     IdentityFile ~/.ssh/main-press.pem
 ```
