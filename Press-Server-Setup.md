@@ -95,21 +95,21 @@ cd /home/frappe/
 ```
 
 ### Setting up ssh in press server
-Once the Press server is setup and press user is configured, it is important to copy the authorized keys from the default ubuntu user to the frappe user, this is required for the user to login to press server from the laptop or users system, if this is not configured, the user will be able to login only as ubuntu user and not as frappe user even if the .pem key is present.
+Once the Press server is setup and frappe user is configured, it is important to copy the authorized keys from the default ubuntu user to the frappe user, this is required for the user to login to press server from the laptop or users system, if this is not configured, the user will be able to login only as ubuntu user and not as frappe user even if the .pem key is present.
 
 Below we do the following
-1. copy the authorized keys from ubuntu user to press user.
-Login to the press user as ubuntu user
+1. copy the authorized keys from ubuntu user to frappe user.
+Login to the press server as ubuntu user
 
 ```bash
 ssh -i ~/.ssh/main-press.pem ubuntu@example.com
 ```
-2. After login as ubuntu user, switch to press user
+2. After login as ubuntu user, switch to frappe user
 
 ```bash 
-su press #enter your password when prompted
+su frappe #enter your password when prompted
 ```
-3. Once logged in as press user, you will be in the home directory of the frappe user, create an .ssh folder in the frappe user home directory. This is required to copy the authorized keys from ubuntu to frappe user, the authorized keys will be residing in the .ssh folder.
+3. Once logged in as frappe user, you will be in the home directory of the frappe user, create an .ssh folder in the frappe user home directory. This is required to copy the authorized keys from ubuntu to frappe user, the authorized keys will be residing in the .ssh folder.
 
 ```bash
 # This command defaults to the logged in user's home directory
@@ -119,18 +119,29 @@ cd
 mkdir .ssh 
 chmod 700 ~/.ssh #set folder permissions
 
-#copy authorised keys from ubuntu user to press user
-sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys 
+#copy authorised keys from ubuntu user to frappe user
+sudo cp /home/ubuntu/.ssh/authorized_keys /home/frappe/.ssh/authorized_keys 
 
 #set permissions to the copied keys
 sudo chmod 600 ~/.ssh/authorized_keys 
 
-#set ownership for press user
-sudo chown press:press ~/.ssh/authorized_keys 
+#set ownership for frappe user
+sudo chown frappe:frappe ~/.ssh/authorized_keys 
 ```
 
-## installing python essentials
+## Pre-requisites
 
+We have now have a clean version of the ubuntu machine, In order to start setting up frappe framework and installing press application. Following pre-requisites needs to be installed. 
+
+The press server needs the following software's to be locally available on the machine
+1. Redis
+2. MariaDB
+3. Git
+4. Curl
+5. xvfb
+6. libfontconfig
+7. wkhtmltopdf
+8. libmysqlclient-dev
 
 
 | Context / Command        | Tool / Package | Version / Output Details                                |
