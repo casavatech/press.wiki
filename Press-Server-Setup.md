@@ -133,18 +133,9 @@ sudo chown frappe:frappe ~/.ssh/authorized_keys
 
 We have now have a clean version of the ubuntu machine, In order to start setting up frappe framework and installing press application. Following pre-requisites needs to be installed. 
 
-The press server needs the following software's to be locally available on the machine
-1. Redis
-2. MariaDB
-3. Git
-4. Curl
-5. xvfb
-6. libfontconfig
-7. wkhtmltopdf
-8. libmysqlclient-dev
+The press server needs the following software's to be locally installed on the machine
 
-
-| Serial No. | Tools              | Version                       | Command                                      |
+| Serial No. | Tools              | Version                       | Command (Check current version)                                 |
 |------------|--------------------|-------------------------------|----------------------------------------------|
 | 1          | libfontconfig1     | 2.13.1-4.2ubuntu5             | dpkg -l \| grep libfontconfig                |
 | 2          | xvfb               | 2:21.1.4-2ubuntu1.7~22.04.16  | dpkg -s xvfb \| grep Version                 |
@@ -156,7 +147,7 @@ The press server needs the following software's to be locally available on the m
 | 8          | npm                | 11.6.2                        | npm --version                                |
 | 9          | node               | v24.12.0                      | node --version                               |
 | 10         | yarn               | 1.22.22                       | yarn --version                               |
-| 11         | python3            | 3.10.12                       | python3 --version                            |
+| 11         | python3            | 3.10.12                       | python3 --version (default python on ubuntu 22.04)                            |
 | 12         | redis-server       | v=6.0.16                      | redis-server --version                       |
 | 13         | mariadb            | Ver 15.1 Distrib 10.6.23-MariaDB | mariadb --version                         |
 | 14         | python3-pip        | 22.0.2                        | python3 -m pip --version                     |
