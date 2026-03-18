@@ -74,6 +74,8 @@ Given there is no default password is not set for ubuntu, we are now setting up 
 #The below command will prompt the user for new password 
 sudo passwd ubuntu 
 ```
+![New Password setup](https://github.com/user-attachments/assets/af0e5a92-4286-484a-ab8a-fe5ac9e090b0)
+
 
 ### Setup press user and password
 ```bash
