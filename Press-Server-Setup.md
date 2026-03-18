@@ -164,8 +164,10 @@ bench new-site example.com
 
 bench get-app press
 
+curl -o requirements_locks.txt https://raw.githubusercontent.com/casavatech/press/requirements/docs/requirement.txt
+
 ./env/bin/pip install --no-deps -r requirements_locks.txt --force-reinstall
-# use our requirements_locks file here!
+
 bench --site example.com install-app press
 ```
 
