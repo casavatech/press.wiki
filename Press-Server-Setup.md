@@ -150,7 +150,7 @@ installing frappe-bench & press with exact **requirements_locks**
 ```bash
 sudo pip3 install frappe-bench
 
-bench init --frappe-branch version-15 frappe-bench
+bench init frappe-bench --frappe-branch version-15 --python python3.11
 
 cd frappe-bench/
 
