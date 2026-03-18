@@ -13,7 +13,7 @@ The Bastion Server architecture in Press is composed of several key components w
 ### A. The `Bastion Server` DocType
 The `Bastion Server` Doctype acts as the single source of truth for connection parameters for the jump host.
 * **Path**: [press/press/doctype/bastion_server/bastion_server.json](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/bastion_server/bastion_server.json)
-* **Key Fields**: [hostname](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#3523-3533), [ip](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2802-2809), [ssh_user](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2137-2141), [ssh_port](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2142-2146), [frappe_public_key](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2147-2163), and `root_public_key`.
+* **Key Fields**: [hostname](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#3523-3533), [ip](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#1137-1149), [ssh_user](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2137-2141), [ssh_port](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2142-2146), [frappe_public_key](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2147-2163), and `root_public_key`.
 
 ### B. The Server-to-Bastion Link
 Every target server in Press (defined by [Server](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#2376-3482), `Database Server`, or `Proxy Server` DocTypes) includes a `bastion_server` link field. This tells Press that the server is inaccessible directly and must be managed via the linked Bastion.
@@ -45,21 +45,34 @@ If present, the runner constructs an SSH `ProxyCommand`. This is standard SSH tu
 		return proxy_command
 ```
 
-### D. The Backend SSH Proxy Deployment (Optional)
-While you can supply your own manual Bastion, Press can also actively deploy and manage Bastion capabilities via a Dockerized SSH proxy leveraging an SSH Certificate Authority.
-* **Path**: [press/press/doctype/proxy_server/proxy_server.py](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/proxy_server/proxy_server.py)
-```python
-	def _setup_ssh_proxy(self):
-        # ... fetch settings and cert authority details
-		try:
-			ansible = Ansible(
-				playbook="ssh_proxy.yml",
-				server=self,
-				user=self.ssh_user or "root",
-				port=self.ssh_port or 22,
-# ...
-```
-* This executes the [ssh_proxy](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/proxy_server/proxy_server.py#162-168) Ansible role which creates a mapping for port `2222:22` on the proxy server for secure, containerized jump access.
+### D. The Backend SSH Proxy Deployment (Optional Advanced Setup)
+While you can supply your own manual Bastion, Press can actively deploy and manage Bastion capabilities via a Dockerized SSH proxy leveraging an SSH Certificate Authority. This is typically deployed onto a **Proxy Server** node.
+
+1. **The SSH Certificate Authority ([ssh_certificate_authority.py](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/ssh_certificate_authority/ssh_certificate_authority.py))**:
+   Press creates an `SSH Certificate Authority` DocType that generates a secure RSA-4096 CA key pair ([ca](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#3423-3434) and `ca.pub`).
+2. **Building the Docker Image**:
+   Press provisions a specialized Ubuntu-based Docker image ([press/docker/ssh_proxy/Dockerfile](file:///workspace/development/frappe-bench/apps/press/press/docker/ssh_proxy/Dockerfile)). During the build:
+   - The `ca.pub` key is baked into the image.
+   - A highly restricted [sshd_config](file:///workspace/development/frappe-bench/apps/press/press/docker/ssh_proxy/sshd_config) is applied. It disables passwords, root login, agent forwarding, X11 forwarding, and port forwarding, while enforcing `TrustedUserCAKeys /etc/ssh/ca.pub`.
+3. **Deployment ([ssh_proxy.yml](file:///workspace/development/frappe-bench/apps/press/press/playbooks/ssh_proxy.yml))**:
+   The `Proxy Server` DocType runs the [setup_ssh_proxy()](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/proxy_server/proxy_server.py#162-168) method. This executes an Ansible playbook that spins up the container, mapping host port `2222` to the container's port `22`.
+   Instead of distributing static, permanent public keys to authorized users, Press uses the CA's private key to sign **short-lived, ephemeral certificates**. When a user connects to the Bastion, `sshd` verifies their certificate against the trusted `ca.pub`. This completely eliminates static key sprawl.
+
+### E. How to Configure and Deploy the Backend SSH Proxy
+
+If you want Press to deploy this containerized SSH proxy for you, follow these steps:
+
+1. **Configure Docker Registry Settings**
+   Go to **Press Settings** > **Registry & Automation**. Ensure your Docker registry details are configured (`docker_registry_url`, `docker_registry_namespace`, `docker_registry_username`, `docker_registry_password`). Press will need to push the proxy image here.
+2. **Create the Certificate Authority**
+   Go to the **SSH Certificate Authority** list and create a new record. Press will generate the [ca](file:///workspace/development/frappe-bench/apps/press/press/press/doctype/server/server.py#3423-3434) and `ca.pub` files for you.
+3. **Build the Image**
+   On the new SSH Certificate Authority document, click the **Build Image** button via the Actions/Menu. Press will build the specialized Ubuntu Docker image and push it to your registry.
+4. **Link and Deploy to a Proxy Server**
+   Go to an existing **Proxy Server** document.
+   - Set the **SSH Certificate Authority** link field to the CA you just created.
+   - Click **Actions > Setup SSH Proxy**.
+   - Press will run the [ssh_proxy.yml](file:///workspace/development/frappe-bench/apps/press/press/playbooks/ssh_proxy.yml) playbook, which pulls the image and starts the container on port `2222`. Your Proxy server now functions as a Bastion host!
 
 ---
 
@@ -81,3 +94,27 @@ Let's walk through what happens when Press installs a bench on a private applica
 
 * **Minimal Attack Surface**: Only the `Bastion Server` needs a public IP address or exposure to the Press control plane. The entire cluster (databases, caches, app nodes) can be in isolated Virtual Private Clouds (VPCs).
 * **Native SSH Integration**: By leveraging standard SSH `ProxyCommand` arguments built right into the Python-based Runner, Frappe ensures no custom networking software or VPNs are strictly required to configure private infrastructure.
+
+---
+
+## 4. Public IP Requirements and Subnet Architecture
+
+When designing a production Frappe Press cluster, it is crucial to understand which components require public internet exposure (Public IPs) and which can remain entirely private.
+
+### The Standard Architecture (Private Networking)
+
+In a robust setup using a Bastion:
+
+1. **Public Subnet (Must Have Public IPs)**:
+   * **Proxy Server**: Its primary job is to run Nginx, acting as the Reverse Proxy for all websites. Because it must receive global web traffic (`HTTP/HTTPS` on ports 80/443) from end-users, it must have a Public IP and Public DNS records.
+   * **Bastion Server**: Its job is to handle administrative SSH configuration traffic from the Press Control Plane. Because the Press Control Plane connects over the internet (port 22 or 2222), the Bastion Server must also have a Public IP. Access should be restricted via firewall solely to the Press Control Plane IP. *Note: If a Proxy Server doubles as the Bastion host via the backend deployment option (1.D), these form a single public-facing component.*
+
+2. **Private Subnet (No Public IPs Required)**:
+   * **Application Servers**: Serve Frappe worker and web processes.
+   * **Database Servers**: Run MariaDB/Redis.
+   * **NFS Servers**: Handle shared network storage.
+   * *All of these backend servers are completely invisible to the internet.* 
+
+**How Traffic Flows**:
+* **Web Traffic**: End user -> Public Proxy Server (Nginx) -> Private Application Server (Gunicorn).
+* **Setup/Admin Traffic**: Press Control Plane -> Public Bastion Server -> Private Application/Database Server (via SSH Tunnel).
