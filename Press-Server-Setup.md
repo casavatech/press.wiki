@@ -14,7 +14,8 @@ cd /home/press/
 ```
 
 # Setting up ssh in local machine
-
+This is to setup the user's machine (laptop), so that user can ssh to the press server.
+### 1. Linux / Mac Machine (Laptop)
 ```bash
 mkdir -p ~/.ssh
 
@@ -36,6 +37,8 @@ Host press
     User press
     IdentityFile ~/.ssh/main-press.pem
 ```
+### 2. Windows Machine
+TODO: To be added
 
 # setting up ssh in press server
 ```bash
