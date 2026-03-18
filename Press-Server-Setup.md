@@ -153,7 +153,7 @@ The press server needs the following software's to be locally installed on the m
 | 14         | python3-pip        | 22.0.2                        | python3 -m pip --version                     |
 
 
-- inside frappe bench
+- inside frappe bench after `cd frappe-bench && source env/bin/activate`
 
 | Serial No. | Tools      | Version  | Command             |
 | ---------- | ---------- | -------- | ------------------- |
