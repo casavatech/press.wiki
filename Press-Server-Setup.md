@@ -58,7 +58,8 @@ su press #enter your password when prompted
 cd # This command defaults to the logged in user's home directory
 mkdir .ssh #create .ssh folder
 chmod 700 ~/.ssh #set folder permissions
-sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys #copy authorised keys from ubuntu user to press user
+sudo cp /home/ubuntu/.ssh/authorized_keys /home/press/.ssh/authorized_keys #copy authorised keys from 
+                                                                           #ubuntu user to press user
 sudo chmod 600 ~/.ssh/authorized_keys #set permissions to the copied keys
 sudo chown press:press ~/.ssh/authorized_keys #set ownership to press user
 ```
