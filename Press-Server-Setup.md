@@ -54,7 +54,7 @@ Add the below entries to the config file
 ```bash
 Host press
     HostName example.com #Provide the right host name or the Public IP address from the AWS EC2 Instance
-    User press
+    User frappe # this user will be used to login for ssh
     IdentityFile ~/.ssh/main-press.pem  #Location of =the .pem file
 ```
 ### 2. Windows Machine
@@ -62,7 +62,7 @@ TODO: To be added
 
 ## Connecting to the Press Server
 Given, we have configured the ssh, keys and the host file, now you will be able to login to the press server by ssh to the press server
-at this step you will be logging in using the default ubuntu user. Once the user is logged in using the ubuntu user, we will be creating the press user on the press server
+at this step you will be logging in using the default ubuntu user. Once the user is logged in using the ubuntu user, we will be creating the frappe user on the press server
 
 ```bash
 ssh ubuntu@press #We are logging in using the ubuntu user, as the press user is not yet created.
@@ -77,15 +77,22 @@ sudo passwd ubuntu
 ![New Password setup](https://github.com/user-attachments/assets/af0e5a92-4286-484a-ab8a-fe5ac9e090b0)
 
 
-### Setup press user and password
+### Setup frappe user and password
+Now we will be creating a new user called frappe, it is recommended to have a new user created and name it as frappe, this will ensure that you have more control on the user and you will exactly know which user you are working with.
+
 ```bash
-sudo adduser press
-sudo usermod -aG sudo press
-su press
-cd /home/press/
+# Create new user frappe
+sudo adduser frappe 
+
+#Provide sudo permission to the new user
+sudo usermod -aG sudo frappe
+
+#switch to frappe user
+su frappe
+
+# switch to new user's home directory 
+cd /home/frappe/
 ```
-
-
 
 ### setting up ssh in press server
 Once the Press server is setup and press user is configured, it is important to copy the authorized keys from the default ubuntu user to the press user, this is required for the user to login to press server from the laptop or users system, if this is not configured, the user will be able to login only as ubuntu user and not press user even if the .pem key is poresent.
