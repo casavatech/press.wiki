@@ -1,9 +1,12 @@
 
 
-# Setup password for ubuntu and create user called press and setup its pswrd
+# Setup password for ubuntu
 
 ```bash
 sudo passwd ubuntu #not set password for user ubuntu
+```
+### Setup press user and password
+```
 sudo adduser press
 sudo usermod -aG sudo press
 su press
