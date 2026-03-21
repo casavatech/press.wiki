@@ -151,7 +151,30 @@ The press server needs the following software's to be locally installed on the m
 | 12         | redis-server       | v=6.0.16                      | redis-server --version                       |
 | 13         | mariadb            | Ver 15.1 Distrib 10.6.23-MariaDB | mariadb --version                         |
 | 14         | python3-pip        | 22.0.2                        | python3 -m pip --version                     |
+| 15         | python3            | 3.14.0                        | apt list --installed | grep '^python3\.[0-9]'|
 
+**Note**: python 3.14 version is required on press server, as the system is checking if version 3.14 exists under ```/user/bin/python3.14``` in `app_release.py`
+
+```bash
+def get_python_path(dirpath: str) -> str:
+	"""Check for python version in the pyproject.toml file if present else return bench python path"""
+	pyproject_path = os.path.join(dirpath, "pyproject.toml")
+	if os.path.isfile(pyproject_path):
+		# To handle broken toml files or missing fields
+		with open(pyproject_path, "rb") as f, contextlib.suppress(Exception):
+			pyproject_data = tomli.load(f)
+			requires_python = pyproject_data.get("project", {}).get("requires-python")
+			if requires_python:
+				version_spec = sv.SimpleSpec(requires_python)
+				if version_spec.match(sv.Version("3.14.0")):
+					# try to resolve python3.14 path
+					python_path = shutil.which("python3.14")
+					if python_path:
+						return python_path
+					return "/usr/bin/python3.14"  # Temporary hardcoding until python 3.14 until we move to build server
+
+	return _get_python_path()
+```
 
 Inside frappe bench after `cd frappe-bench && source env/bin/activate`
 
@@ -173,6 +196,88 @@ sudo apt install python3.11 python3.11-dev python3.11-venv python3.11-distutils 
 sudo apt install python3-pip -y
 pip install setuptools==81.0.0 -y
 ```
+### Installing python ver 3.14 on ubuntu 22.04
+On Ubuntu 22.04, Python 3.14 is not in the default repos, so you must either use the Deadsnakes PPA (simpler) or a source/pyenv install. [documentation.ubuntu](https://documentation.ubuntu.com/ubuntu-for-developers/reference/availability/python/)
+
+Below is the safer Deadsnakes method, plus a note on pyenv.
+
+***
+
+### 1. Check current Python
+
+```bash
+python3 --version
+lsb_release -rs
+```
+
+Ubuntu 22.04 normally shows Python 3.10 as the system version. [[documentation.ubuntu](https://documentation.ubuntu.com/ubuntu-for-developers/reference/availability/python/)](https://documentation.ubuntu.com/ubuntu-for-developers/reference/availability/python/)
+
+***
+
+### 2. Install Python 3.14 via Deadsnakes PPA
+
+1. Update packages and install PPA helper:
+
+```bash
+sudo apt update
+sudo apt install -y software-properties-common
+```
+
+
+2. Add Deadsnakes PPA:
+
+```bash
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
+```
+
+
+3. Install Python 3.14:
+
+```bash
+sudo apt install -y python3.14 python3.14-venv python3.14-distutils
+```
+
+
+You can verify:
+
+```bash
+python3.14 --version
+```
+
+
+This installs Python 3.14 alongside the system 3.10; it does **not** overwrite it. [[bitlaunch](https://bitlaunch.io/blog/how-to-install-python-on-ubuntu/)](https://bitlaunch.io/blog/how-to-install-python-on-ubuntu/)
+
+***
+
+### 3. (Optional) Make Python 3.14 the default `python3`
+
+Only do this if you understand the risk: changing the system `python3` can break Ubuntu tools. The safer option is to use `python3.14` explicitly or only inside virtualenvs. [[bitlaunch](https://bitlaunch.io/blog/how-to-install-python-on-ubuntu/)](https://bitlaunch.io/blog/how-to-install-python-on-ubuntu/)
+
+If you still want to switch:
+
+```bash
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 310
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.14 314
+sudo update-alternatives --config python3
+```
+Then choose the entry pointing to `/usr/bin/python3.14`. [tecadmin](https://tecadmin.net/how-to-install-python-3-14-on-ubuntu/)
+
+***
+
+### 4. Use Python 3.14 in a virtual environment (recommended)
+
+```bash
+python3.14 -m venv ~/venvs/py314
+source ~/venvs/py314/bin/activate
+python --version  # should show 3.14.x
+pip install -U pip
+```
+
+Use this venv for your apps instead of touching system Python.
+
+***
+
 
 
 ## installting redis mariadb yarn nvm etc.. 
