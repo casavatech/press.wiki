@@ -153,7 +153,7 @@ The press server needs the following software's to be locally installed on the m
 | 14         | python3-pip        | 22.0.2                        | python3 -m pip --version                     |
 | 15         | python3            | 3.14.0                        | apt list --installed | grep '^python3\.[0-9]'|
 
-**Note**: python 3.14 version is required on press server, as the system is checking if version 3.14 exists under ```/user/bin/python3.14``` in `app_release.py`
+**Note**: python 3.14 version is required on press server, as the system is checking if version 3.14 exists under ```/usr/bin/python3.14``` in `app_release.py`
 
 ```bash
 def get_python_path(dirpath: str) -> str:
