@@ -236,7 +236,7 @@ sudo apt update
 3. Install Python 3.14:
 
 ```bash
-sudo apt install -y python3.14 python3.14-venv python3.14-distutils
+sudo apt install -y python3.14 python3.14-venv
 ```
 
 
