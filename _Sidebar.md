@@ -7,5 +7,6 @@ Welcome to the press wiki!
 3. [[Press Setup in Frappe Site]]
 4. [[Servers Setup in Frappe Site]]
 5. [[Setting Up Frappe Marketplace Apps]]
-6. [[FAQ]]
+6. [[General FAQ]]
 7. [[Prometheus FAQ]]
+8. [[MarketPlace app FAQ]]
