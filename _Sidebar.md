@@ -8,4 +8,4 @@ Welcome to the press wiki!
 4. [[Servers Setup in Frappe Site]]
 5. [[Setting Up Frappe Marketplace Apps]]
 6. [[FAQ]]
-7. [[FAQ2]]
+7. [[Prometheus FAQ]]
