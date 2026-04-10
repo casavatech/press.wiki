@@ -216,7 +216,7 @@ We used the official exporter with nginx’s `stub_status` module.
    sudo mv nginx-prometheus-exporter /usr/local/bin/
    ```
 
-4. Create a systemd service (`/etc/systemd/system/nginx-exporter.service`):
+4. Create a systemd service (`/etc/systemd/system/nginx_exporter.service`):
    ```ini
    [Unit]
    Description=NGINX Prometheus Exporter
@@ -235,8 +235,8 @@ We used the official exporter with nginx’s `stub_status` module.
 5. Start and enable:
    ```bash
    sudo systemctl daemon-reload
-   sudo systemctl start nginx-exporter
-   sudo systemctl enable nginx-exporter
+   sudo systemctl start nginx_exporter
+   sudo systemctl enable nginx_exporter
    ```
 
 6. Add a scrape job in Prometheus for port 9113 (default exporter port):
